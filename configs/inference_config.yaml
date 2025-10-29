@@ -1,0 +1,28 @@
+# The timestamp of the training run you want to use for inference
+run_timestamp: "pvt_pranet_final_normal_loss_3000"
+# run_timestamp: "pvt_pranet_final_normal_loss"
+# task: "optimize_threshold"
+
+# The fold number of the model you want to use
+fold: "production"
+
+# Directory containing the images you want to process
+input_dir: "test_data/raw/images"
+
+# Directory where the output masks will be saved
+output_dir: "outputs/inference_results"
+validation_set: "data/raw"
+
+model_name: "PVT_PraNet_V2"
+train_size: 352
+inference_strategy: "classical" # classical or dynamic_resize
+
+threshold_optimization:
+  start: 0.99
+  end: 1
+  num_steps: 2
+
+prediction_threshold: 1
+low_iou_threshold: 0.84
+
+use_cache: False

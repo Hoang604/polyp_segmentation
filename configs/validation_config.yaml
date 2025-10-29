@@ -1,0 +1,14 @@
+run_timestamp: "pvt_pranet_final_normal_loss_3000"
+# run_timestamp: "pvt_pranet_final_normal_loss"
+
+validation_dir: data/raw
+validation_output_dir: outputs/validation_results
+
+model_name: "PVT_PraNet_V2"
+train_size: 352
+validation_strategy: "classical" # classical or dynamic_resize
+
+prediction_threshold: 1
+low_iou_threshold: 0.84
+
+use_cache: False

@@ -1,0 +1,32 @@
+# Existing
+test.py
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generated data and outputs
+/data/raw
+/data/augmented
+/test_data
+/outputs/
+/runs/
+/src/models/pretrain_weights/
+*.pth
+
+*.png
+
+# OS-specific files
+.DS_Store
+__MACOSX/
+
+# IDE directories
+.vscode/
+.idea/
+
+# Root-level generated images
+/polyp_size_histogram.png
+/polyp_size_histogram_filtered.png
+GEMINI.md

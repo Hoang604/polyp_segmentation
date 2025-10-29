@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Bài trình bày giải pháp phân vùng Polyp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="plugin/highlight/monokai.css">
+    <style>
+    :root {
+      --accent-color: #818CF8;
+      --text-color: #EAEAEA;
+      --text-light-color: #A0A0A0;
+      --card-bg-color: rgba(26, 32, 44, 0.5);
+      --left-column-bg: rgba(20, 26, 38, 0.85);
+      --font-main: 'Inter', sans-serif;
+    }
+
+    .mermaid [id$="arrowhead"] path {
+    fill: var(--text-muted) !important;
+    stroke: var(--text-muted) !important;
+}
+
+
+    @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .reveal {
+        background: linear-gradient(-45deg, #120031, #100020, #0f0019, #0a0011);
+        background-size: 400% 400%;
+        animation: gradient-animation 30s ease infinite;
+    }
+
+    .reveal, .reveal p, .reveal li {
+      font-family: var(--font-main);
+      font-weight: 300;
+      color: var(--text-color);
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+      font-family: var(--font-main);
+      font-weight: 700;
+      color: var(--text-color);
+      text-transform: none;
+    }
+
+    .reveal .accent {
+      color: var(--accent-color);
+    }
+
+    .reveal .main-title {
+      font-size: 2.8em;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .reveal .chapter-title {
+        font-size: 3.5em;
+        font-weight: 700;
+        color: var(--accent-color);
+    }
+    
+    .reveal .subtitle {
+        font-weight: 300;
+        color: var(--text-light-color);
+    }
+
+    .slide-content-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        margin: auto;
+        background-color: var(--card-bg-color);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .layout-container {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      padding: 40px;
+    }
+
+    .left-column {
+      flex: 0 0 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 40px 20px 20px;
+      margin: 20px;
+      background-color: var(--left-column-bg);
+      border-radius: 16px;
+      margin-right: 40px;
+    }
+
+    .left-column h2 {
+      font-size: 1.6em;
+      font-weight: 700;
+      color: var(--accent-color);
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .right-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      overflow-y: auto; /* Add scroll for overflow content */
+      padding-right: 15px; /* For scrollbar spacing */
+    }
+
+    .right-column ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .right-column ul li {
+        padding-left: 1.5em;
+        position: relative;
+        margin-bottom: 0.75em;
+    }
+    .right-column ul li::before {
+        content: "■";
+        position: absolute;
+        left: 0;
+        color: var(--accent-color);
+        font-size: 0.8em;
+        top: 0.2em;
+    }
+
+    .slide-icon {
+      width: 70px;
+      height: 70px;
+      stroke: var(--accent-color);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .reveal .mermaid {
+        font-size: 0.85em;
+        background-color: transparent;
+    }
+
+  </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- SLIDE 1: TIÊU ĐỀ -->
+        <section>
+          <h1 class="main-title">Một Tiếp Cận Thực Tế cho Bài Toán Phân Vùng Polyp</h1>
+          <h3 class="subtitle" style="margin-top: 0.8em;">Tối ưu hóa chỉ số IoU với PVT-v2 PraNet và Pipeline Tối ưu</h3>
+          <p class="r-mt-4">
+            <h4 class="subtitle">Nhóm 2HK / Phenikaa AI hackathon</h4> <br>
+            <h4 class="subtitle">Đinh Việt Hoàng - 23010051</h4> <br>
+            <h4 class="subtitle">Đoàn Anh Hùng - 23010022</h4> <br>
+            <h4 class="subtitle">Trần Văn Khánh - 23010023</h4>
+          </p>
+        </section>
+
+        <!-- SLIDE 2: Ý TƯỞNG CỐT LÕI -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Giải Pháp Cốt Lõi Gồm 3 Phần</h2>
+              </div>
+              <div class="right-column">
+                <p>
+                  Giải pháp của chúng em đạt được hiệu năng cao thông qua sự kết hợp của:
+                </p>
+                <ul>
+                  <li class="fragment">
+                    <strong>Nền tảng mạnh mẽ:</strong> Sử dụng mô hình
+                    <strong>PVT_PraNet_V2</strong> với khả năng trích xuất đặc trưng
+                    vượt trội.
+                  </li>
+                  <li class="fragment">
+                    <strong>Chiến lược Huấn luyện dựa trên Dữ liệu:</strong> Đơn giản
+                    hóa quy trình huấn luyện dựa trên các bằng chứng thực nghiệm để có
+                    kết quả nhanh và ổn định hơn.
+                  </li>
+                  <li class="fragment">
+                    <strong>Pipeline Hậu xử lý Tối ưu:</strong> Áp dụng quy trình làm
+                    sạch hai bước cho đầu ra của mô hình để tăng đáng kể điểm số IoU
+                    cuối cùng.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: KIẾN TRÚC GIẢI PHÁP -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 20v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 20v-2a4 4 0 0 0-3-3.87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Kiến Trúc Toàn Bộ Pipeline</h2>
+              </div>
+              <div class="right-column">
+                <div class="mermaid" style="transform: scale(1.0);">
+flowchart LR
+    subgraph SG1["Tiền xử lý"]
+      direction TB
+      A["`Ảnh đầu vào`"] --> B["`**Resize & Pad** 
+      thành 352x352`"]
+      B --> C["`Mô hình
+      **PVT_PraNet_V2**`"]
+      C --> D["`Mask dự đoán thô`"]
+    end
+    
+    SG1 --> SG2
+    
+    subgraph SG2["Pipeline Hậu xử lý"]
+      direction TB
+      E["`**Bước 1:**
+      Phân ngưỡng tại 1.0`"] --> F["`**Bước 2:**
+      Loại bỏ nhiễu
+      (< 500px)`"]
+    end
+    
+    SG2 --> SG3
+    
+    subgraph SG3["Hoàn thiện"]
+      direction TB
+      G["`**Crop & Resize**
+      về kích thước gốc`"] --> H["`Mask cuối cùng
+      để nộp bài`"]
+    end
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: CHIẾN LƯỢC HUẤN LUYỆN -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Chi tiết 1: Chiến lược Huấn luyện & Dữ liệu</h2>
+              </div>
+              <div class="right-column">
+                <ul>
+                  <li class="fragment">
+                    <strong>Cơ sở cho việc không dùng Validation Set:</strong> Các thử
+                    nghiệm K-Fold ban đầu cho thấy model không bị overfitting
+                    (validation loss giảm cùng với training loss). Điều này cho phép
+                    chúng em tự tin huấn luyện trên 100% dữ liệu.
+                  </li>
+                  <li class="fragment">
+                    <strong>Huấn luyện trên Kích thước Cố định:</strong> Chúng em đã
+                    loại bỏ multi-scale training. Việc chỉ huấn luyện trên kích thước
+                    <strong>352x352</strong> (trùng với kích thước lúc inference) cho
+                    kết quả ổn định và tốt hơn.
+                  </li>
+                  <li class="fragment">
+                    <strong>Hàm Loss:</strong> Chỉ sử dụng
+                    <strong>IoU Loss</strong> thuần túy để tối ưu trực tiếp cho chỉ số
+                    chính của cuộc thi.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: THỦ THUẬT HẬU XỬ LÝ -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Chi tiết 2: Pipeline Hậu xử lý Tối ưu</h2>
+              </div>
+              <div class="right-column">
+                <p>Đây là bước quan trọng nhất để tối đa hóa điểm số.</p>
+                <div class="fragment">
+                  <h4>Bước 1: Ngưỡng "Chắc chắn"</h4>
+                  <ul>
+                    <li>
+                      <strong>Vấn đề:</strong> Mô hình tạo ra các vùng "xám" (gray
+                      areas) với độ chắc chắn thấp và không phải là polyp.
+                    </li>
+                    <li>
+                      <strong>Giải pháp:</strong> Phân tích và xác định ngưỡng tối ưu
+                      là <strong>1.0</strong>, loại bỏ hoàn toàn các vùng không chắc
+                      chắn.
+                    </li>
+                  </ul>
+                </div>
+                <div class="fragment">
+                  <h4>Bước 2: Bộ lọc "Nhiễu"</h4>
+                  <ul>
+                    <li>
+                      <strong>Vấn đề:</strong> Các đốm trắng nhỏ (nhiễu) vẫn còn lại
+                      sau khi phân ngưỡng.
+                    </li>
+                    <li>
+                      <strong>Giải pháp:</strong> Loại bỏ tất cả các contours có diện
+                      tích <strong>nhỏ hơn 500 pixels</strong>. Con số này an toàn vì
+                      polyp nhỏ nhất trong tập huấn luyện lớn hơn đáng kể (~900
+                      pixels).
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: AUGMENTATION -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Chi tiết 3: Các Kỹ thuật Augmentation Quan trọng</h2>
+              </div>
+              <div class="right-column">
+                <p>
+                  Để giúp mô hình khái quát hóa tốt hơn, chúng em tập trung vào các
+                  kỹ thuật augmentation sau:
+                </p>
+                <ul>
+                  <li class="fragment">
+                    <strong>Perspective Transforms:</strong> Giả lập việc nhìn polyp
+                    từ nhiều góc độ khác nhau.
+                  </li>
+                  <li class="fragment">
+                    <strong>Elastic Transforms:</strong> Giả lập sự biến dạng của mô,
+                    giúp mô hình bền vững hơn với sự thay đổi về hình dạng.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: KẾT QUẢ -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Kết quả & Phân tích</h2>
+              </div>
+              <div class="right-column">
+                <p><strong>Định lượng:</strong></p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Chỉ số</th>
+                      <th>Điểm số</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>IoU (Jaccard)</td>
+                      <td><strong>[Điểm của bạn]</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Dice</td>
+                      <td>[Điểm của bạn]</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="fragment"><strong>Phân tích chất lượng:</strong></p>
+                <p class="fragment">
+                  Pipeline hậu xử lý đã cải thiện đáng kể kết quả trên các trường hợp
+                  khó (polyp nhỏ, phẳng, ánh sáng yếu).
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: KẾT LUẬN -->
+        <section>
+          <div class="slide-content-card">
+            <div class="layout-container">
+              <div class="left-column">
+                <svg class="slide-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>Kết luận</h2>
+              </div>
+              <div class="right-column">
+                <ul>
+                  <li class="fragment">
+                    Thành công đến từ việc <strong>đơn giản hóa</strong> quy trình
+                    huấn luyện (loại bỏ multi-scale) và tập trung vào những gì dữ liệu
+                    cho thấy.
+                  </li>
+                  <li class="fragment">
+                    Một pipeline <strong>hậu xử lý</strong> nhiều bước tỏ ra quan
+                    trọng hơn một mô hình phức tạp để tối đa hóa điểm số cuối cùng.
+                  </li>
+                  <li class="fragment">
+                    Việc tối ưu trực tiếp cho chỉ số của cuộc thi (IoU Loss) và chứng
+                    minh phương pháp huấn luyện bằng thử nghiệm K-Fold là chìa khóa
+                    của chiến lược.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 9: HỎI ĐÁP -->
+        <section>
+          <h2>Cảm ơn!</h2>
+          <h3>Câu hỏi?</h3>
+        </section>
+      </div>
+    </div>
+
+      <script src="dist/reveal.js"></script>
+  <script src="plugin/notes/notes.js"></script>
+  <script src="plugin/markdown/markdown.js"></script>
+  <script src="plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.10.0/dist/mermaid.min.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1920,
+      height: 1080,
+      hash: true,
+      slideNumber: true,
+      plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ],
+      backgroundTransition: 'fade',
+      transition: 'slide'
+    });
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    const renderMermaid = async () => {
+      const graphs = document.querySelectorAll(".mermaid:not([data-processed])");
+      
+      for (let i = 0; i < graphs.length; i++) {
+        const item = graphs[i];
+        const graphId = `mermaid-graph-${Date.now()}-${i}`;
+        const graphDefinition = item.textContent.trim();
+        
+        try {
+          // API mới của Mermaid (v10+)
+          const { svg } = await mermaid.render(graphId, graphDefinition);
+          item.innerHTML = svg;
+          item.setAttribute('data-processed', 'true');
+        } catch (error) {
+          console.error('Mermaid render error:', error);
+          item.innerHTML = `<pre style="color: red;">Mermaid Error: ${error.message}</pre>`;
+        }
+      }
+    };
+
+    // Render khi Reveal.js sẵn sàng
+    Reveal.on('ready', async () => {
+      await renderMermaid();
+    });
+
+    // Render lại khi chuyển slide
+    Reveal.on('slidechanged', async () => {
+      setTimeout(async () => {
+        await renderMermaid();
+      }, 100);
+    });
+
+  </script>
+
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Fine-tuning settings
+checkpoint_path: outputs/checkpoints/pvt_pranet_test/latest_checkpoint.pth
+optimizer: SGD
+learning_rate: 1e-6
+momentum: 0.9
+weight_decay: 1e-4
+scheduler: cosine_annealing
+eta_min: 1e-7
+epochs: 50
+train_size: 352
+batch_size: 1
+model_name: PVT_PraNet_V2
+experiment_name: "pvt_pranet_final_normal_loss_finetune"
+raw_data_dir: data/raw
+validation_data_dir: data/raw
+loss_to_use: "standard_iou"
+iou_threshold: 1

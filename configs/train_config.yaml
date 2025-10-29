@@ -1,0 +1,31 @@
+raw_data_dir: data/raw
+# validation_data_dir: data/raw
+
+# Basic training settings
+optimizer: AdamW
+learning_rate: 5e-5 # Adjusted for two-stage training
+eta_min: 2.5e-5
+fold: 1
+train_fold: "all"
+scheduler: cosine_annealing
+model_name: PVT_PraNet_V2
+reset_scheduler_on_resume: false
+new_learning_rate: 5e-5
+new_eta_min: 2.5e-5
+
+# Image and batch settings
+train_size: 352
+batch_size: 48
+epochs: 3000 # Total epochs for both stages
+
+resume_run_timestamp: "pvt_pranet_final_normal_loss_3000"
+
+# Two-stage training configuration
+two_stage_training: false
+warmup_epochs: 15 # Epochs for training the decoder only (Stage 1)
+finetune_lr_factor: 0.1 # Factor to reduce LR for fine-tuning (Stage 2)
+
+experiment_name: "pvt_pranet_final_normal_loss_3000"
+iou_threshold: 1
+# loss_to_use: None
+loss_to_use: "standard_iou"
